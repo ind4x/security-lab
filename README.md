@@ -11,6 +11,7 @@ This repository hosts practical implementations, vulnerability assessments, pene
 | **[00-dvwa](./labs/00-dvwa)** | Decoupled Web Security Testbed | Multi-container Docker Compose architecture, decoupled MariaDB 10.5 database backend, automated privilege initialization scripts | Isolated reproducible pentesting target with configurable security levels | [Lab Root](./labs/00-dvwa/README.md) |
 | **[TP-01-burpsuite](./labs/TP-01-burpsuite)** | HTTP Proxy Interception & Request Tampering | Burp Suite Community proxying, TLS MITM interception via custom CA, parameter fuzzing via Repeater, client DOM & response manipulation | 11-page security report, parameter fuzzing matrices, response tampering proofs | [Lab Root](./labs/TP-01-burpsuite/README.md)<br>[Report](./labs/TP-01-burpsuite/docs/rapport_01_secutity.pdf) |
 | **[TP-02-php-intranet-devcorp](./labs/TP-02-php-intranet-devcorp)** | Legacy Web Vulnerability Auditing & Hardening | Exploitation and remediation of 6 core PHP vulnerabilities (SQLi, IDOR, Path Traversal, Unrestricted File Upload, Auth Bypass, Command Injection) & PHP2Shell (CVE-2026-109618/109619) | Dual vulnerable/remediated Docker environments, exploit PoC scripts, remediation guide | [Lab Root](./labs/TP-02-php-intranet-devcorp/README.md)<br>[Exploit Guide](./labs/TP-02-php-intranet-devcorp/guide-exploitation.md)<br>[Remediation Guide](./labs/TP-02-php-intranet-devcorp/guide-remediation.md) |
+| **[TP-03-sqli-dvwa](./labs/TP-03-sqli-dvwa)** | SQL Injection (SQLi) & Database Hardening | End-to-end SQLi exploitation on DVWA (in-band tautologies, UNION extraction, schema discovery, boolean and time-based blind inference, sqlmap automation) and PDO defense in depth | 22-page engineering report, Dockerized decoupled environment, password cryptanalysis | [Lab Root](./labs/TP-03-sqli-dvwa/README.md)<br>[Report](./labs/TP-03-sqli-dvwa/docs/report.pdf) |
 | **[final-project](./final-project)** | DevSecOps Integrator: Spring Boot API Hardening | Threat modeling (STRIDE), full OWASP Top 10 vulnerability audit, migration from unsalted MD5 to BCrypt/Argon2, BOLA/IDOR remediation, JWT hardening, GDPR compliance audit | Audited Spring Boot REST API (`api-taches-etudiants`), architectural dossier, exploitation PoCs, remediation suite | [Project Root](./final-project/README.md)<br>[Architecture Dossier](./final-project/docs/architecture.md) |
 
 ---
@@ -49,7 +50,14 @@ This repository hosts practical implementations, vulnerability assessments, pene
    - Vulnerable Target: [http://localhost:8000](http://localhost:8000)
    - Remediated Target: [http://localhost:8001](http://localhost:8001)
 
-4. **Launch the DevSecOps Spring Boot REST API (Final Project):**
+4. **Launch the SQL Injection Lab (TP 03):**
+   ```bash
+   cd labs/TP-03-sqli-dvwa/dvwa
+   docker compose up -d
+   ```
+   Navigate to [http://localhost:8080](http://localhost:8080) (`admin` / `password`).
+
+5. **Launch the DevSecOps Spring Boot REST API (Final Project):**
    ```bash
    cd final-project/api-taches-etudiants
    ./mvnw spring-boot:run

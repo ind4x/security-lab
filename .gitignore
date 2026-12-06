@@ -23,7 +23,10 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 
-# Runtime DB & Uploads (TP-02)
+# Node.js
+node_modules/
+
+# Runtime DB & Uploads (02-php-intranet-devcorp)
 *.sqlite
 *.sqlite3
 app/data/*.db

@@ -7,7 +7,7 @@ This laboratory provides an end-to-end practical investigation of SQL Injection 
 ## Lab Structure
 
 ```text
-TP-03-sqli-dvwa/
+03-sqli-dvwa/
 ├── README.md                          # Technical specification and laboratory documentation
 ├── docs/
 │   ├── Atelier sqli dvwa.docx         # Official course assignment and laboratory guidelines
@@ -69,7 +69,7 @@ Environment variables configured in `dvwa/docker-compose.yml`:
 #### Step 1: Start the Multi-Container Stack
 
 ```bash
-cd labs/TP-03-sqli-dvwa/dvwa
+cd labs/03-sqli-dvwa/dvwa
 docker compose up -d
 ```
 

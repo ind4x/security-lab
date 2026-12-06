@@ -7,7 +7,7 @@ Ce projet constitue le projet intégrateur semestriel du module **Sécurité des
 ## Structure du Projet
 
 ```text
-final-project/
+api-taches-etudiants/
 ├── api-taches-etudiants/              # Application vulnérable d'origine (Spring Boot 3.3.4, conservée intacte)
 │   ├── pom.xml                        # Descripteur de dépendances Maven
 │   ├── src/main/java/                 # Code source Java initial

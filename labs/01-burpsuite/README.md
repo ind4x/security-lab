@@ -7,7 +7,7 @@ This laboratory introduces HTTP proxy interception, network inspection, and para
 ## Lab Structure
 
 ```text
-TP-01-burpsuite/
+01-burpsuite/
 ├── README.md                          # Laboratory documentation and technical specification
 └── docs/
     ├── tp-burp-suite-etudiants.docx   # Official laboratory assignment and guidelines

@@ -9,7 +9,7 @@ Ce laboratoire pratique du module **Sécurité des SI et Cybersécurité** porte
 ## Structure du Laboratoire
 
 ```text
-TP-02-php-intranet-devcorp/
+02-php-intranet-devcorp/
 ├── app/                        # Application cible vulnérable (port 8000)
 ├── app_corrige/                # Application assainie et corrigée (port 8001)
 ├── php2shell/                  # Environnement d'exploitation PHP2Shell

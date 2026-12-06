@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">Schéma DFD et frontières de confiance - API Tâches Étudiants</title>
+  <desc id="desc">Diagramme de flux de données (DFD) de l'API Tâches Étudiants utilisant la notation à 4 symboles (entité externe, processus, stockage, flux de données) et les frontières de confiance en pointillés.</desc>
+
+  <defs>
+    <!-- Palette Sanzo Wada (Combinaison #33) : Raw Sienna (#bb7125) & Slate Color (#34454c) -->
+    <style>
+      .bg { fill: #faf9f5; }
+      .zone-ext { fill: #f4f1ea; stroke: none; }
+      .zone-app { fill: #ffffff; stroke: none; }
+      .zone-store { fill: #f4f1ea; stroke: none; }
+      .title-text { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 24px; font-weight: 700; fill: #34454c; }
+      .subtitle-text { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; fill: #bb7125; letter-spacing: 1.5px; text-transform: uppercase; }
+      .zone-label { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #34454c; letter-spacing: 0.8px; text-transform: uppercase; }
+      .boundary-label { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #bb7125; }
+      .boundary-sub { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 500; fill: #8c541b; }
+      .node-title { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: #34454c; }
+      .node-sub { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 400; fill: #4f6169; }
+      .flow-label { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 600; fill: #34454c; }
+      .flow-label-risk { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #bb7125; }
+      .legend-title { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; fill: #34454c; }
+      .legend-text { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 400; fill: #4f6169; }
+
+      .entity-box { fill: #f3f0e8; stroke: #34454c; stroke-width: 1.8; }
+      .process-oval { fill: #f3f0e8; stroke: #34454c; stroke-width: 1.8; }
+      .process-oval-risk { fill: #fdf4ea; stroke: #bb7125; stroke-width: 2; }
+      .store-box { fill: #f3f0e8; stroke: #34454c; stroke-width: 1.8; }
+      .trust-line { stroke: #bb7125; stroke-width: 2.6; stroke-dasharray: 9, 7; fill: none; }
+      .flow-arrow { stroke: #34454c; stroke-width: 1.6; fill: none; }
+      .flow-arrow-risk { stroke: #bb7125; stroke-width: 1.8; fill: none; }
+      .divider { stroke: #d8d3c8; stroke-width: 1; }
+    </style>
+
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34454c"/>
+    </marker>
+    <marker id="arrow-sienna" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#bb7125"/>
+    </marker>
+  </defs>
+
+  <!-- Fond global -->
+  <rect class="bg" x="0" y="0" width="1280" height="780" rx="8"/>
+
+  <!-- En-tête -->
+  <text class="subtitle-text" x="40" y="38">MODÉLISATION DES MENACES · DFD HONNÊTE</text>
+  <text class="title-text" x="40" y="68">Architecture réelle et frontières de confiance — API Tâches Étudiants</text>
+  <line x1="40" y1="82" x2="108" y2="82" stroke="#bb7125" stroke-width="3.5"/>
+
+  <!-- Zones de fond -->
+  <rect class="zone-ext" x="28" y="102" width="248" height="548" rx="6"/>
+  <rect class="zone-app" x="304" y="102" width="576" height="548" rx="6"/>
+  <rect class="zone-store" x="908" y="102" width="344" height="548" rx="6"/>
+
+  <!-- Titres de zones -->
+  <text class="zone-label" x="152" y="126" text-anchor="middle">ZONE EXTERNE (NON FIABLE)</text>
+  <text class="zone-label" x="592" y="126" text-anchor="middle">PÉRIMÈTRE APPLICATIF — JVM SPRING BOOT (PORT 8080)</text>
+  <text class="zone-label" x="1080" y="126" text-anchor="middle">ZONE DE STOCKAGE INTERNE</text>
+
+  <!-- Frontière de confiance 1 -->
+  <line class="trust-line" x1="290" y1="102" x2="290" y2="650"/>
+  <rect x="200" y="656" width="180" height="32" rx="4" fill="#faf9f5"/>
+  <text class="boundary-label" x="290" y="668" text-anchor="middle">Frontière de confiance 1</text>
+  <text class="boundary-sub" x="290" y="682" text-anchor="middle">HTTP clair · CORS * · Aucun filtre JWT</text>
+
+  <!-- Frontière de confiance 2 -->
+  <line class="trust-line" x1="894" y1="102" x2="894" y2="650"/>
+  <rect x="804" y="656" width="180" height="32" rx="4" fill="#faf9f5"/>
+  <text class="boundary-label" x="894" y="668" text-anchor="middle">Frontière de confiance 2</text>
+  <text class="boundary-sub" x="894" y="682" text-anchor="middle">JDBC / SQL brut · Lecture secrets</text>
+
+  <!-- ==================== ENTITÉS EXTERNES (Rectangles) ==================== -->
+  <!-- E1: Étudiant / Client HTTP -->
+  <rect class="entity-box" x="52" y="210" width="200" height="84" rx="2"/>
+  <text class="node-title" x="152" y="238" text-anchor="middle">Étudiant / Client HTTP</text>
+  <text class="node-sub" x="152" y="256" text-anchor="middle">Navigateur, cURL, front-end</text>
+  <text class="node-sub" x="152" y="272" text-anchor="middle">ou attaquant externe</text>
+
+  <!-- E2: Administrateur / Opérateur -->
+  <rect class="entity-box" x="52" y="458" width="200" height="84" rx="2"/>
+  <text class="node-title" x="152" y="486" text-anchor="middle">Administrateur / Opérateur</text>
+  <text class="node-sub" x="152" y="504" text-anchor="middle">Accès /api/admin &amp; /h2-console</text>
+  <text class="node-sub" x="152" y="520" text-anchor="middle">(usurpable sans auth)</text>
+
+  <!-- ==================== PROCESSUS (Ovales) ==================== -->
+  <!-- P1: AuthController -->
+  <ellipse class="process-oval" cx="592" cy="186" rx="142" ry="38"/>
+  <text class="node-title" x="592" y="177" text-anchor="middle">Auth (/api/auth)</text>
+  <text class="node-sub" x="592" y="193" text-anchor="middle">AuthController · PasswordUtil (MD5)</text>
+  <text class="node-sub" x="592" y="207" text-anchor="middle">JwtUtil (JWT sans exp, jamais vérifié)</text>
+
+  <!-- P2: TaskController -->
+  <ellipse class="process-oval" cx="592" cy="292" rx="142" ry="38"/>
+  <text class="node-title" x="592" y="283" text-anchor="middle">Tâches (/api/tasks)</text>
+  <text class="node-sub" x="592" y="299" text-anchor="middle">TaskController (CRUD + /search)</text>
+  <text class="node-sub" x="592" y="313" text-anchor="middle">EntityManager : SQL concaténé</text>
+
+  <!-- P3: CommentController -->
+  <ellipse class="process-oval" cx="592" cy="396" rx="142" ry="36"/>
+  <text class="node-title" x="592" y="388" text-anchor="middle">Commentaires (/comments)</text>
+  <text class="node-sub" x="592" y="404" text-anchor="middle">CommentController</text>
+  <text class="node-sub" x="592" y="418" text-anchor="middle">Contenu HTML/JS stocké brut</text>
+
+  <!-- P4: UserController & AdminController -->
+  <ellipse class="process-oval" cx="592" cy="498" rx="142" ry="36"/>
+  <text class="node-title" x="592" y="490" text-anchor="middle">Utilisateurs &amp; Admin</text>
+  <text class="node-sub" x="592" y="506" text-anchor="middle">/api/users/{id} · /api/admin/users</text>
+  <text class="node-sub" x="592" y="520" text-anchor="middle">Contrôle uniquement via en-tête X-Role</text>
+
+  <!-- P5: H2 Console -->
+  <ellipse class="process-oval-risk" cx="592" cy="596" rx="142" ry="34"/>
+  <text class="node-title" x="592" y="589" text-anchor="middle">Console H2 Web (/h2-console)</text>
+  <text class="node-sub" x="592" y="605" text-anchor="middle">Activée en prod · login sa / mdp vide</text>
+
+  <!-- ==================== STOCKAGES (Rectangles fins / ouverts) ==================== -->
+  <!-- S1: Configuration & Secrets -->
+  <rect class="store-box" x="944" y="158" width="276" height="68" rx="1"/>
+  <line x1="944" y1="166" x2="1220" y2="166" stroke="#34454c" stroke-width="1"/>
+  <text class="node-title" x="1082" y="187" text-anchor="middle">Configuration &amp; Secrets</text>
+  <text class="node-sub" x="1082" y="203" text-anchor="middle">application.properties (jwt.secret en dur)</text>
+  <text class="node-sub" x="1082" y="217" text-anchor="middle">data.sql (comptes initiaux) · stacktrace=always</text>
+
+  <!-- S2: Base H2 en mémoire -->
+  <rect class="store-box" x="944" y="346" width="276" height="92" rx="1"/>
+  <line x1="944" y1="354" x2="1220" y2="354" stroke="#34454c" stroke-width="1"/>
+  <text class="node-title" x="1082" y="376" text-anchor="middle">Base H2 en mémoire (tachesdb)</text>
+  <text class="node-sub" x="1082" y="395" text-anchor="middle">Table users (id, username, MD5, email, role)</text>
+  <text class="node-sub" x="1082" y="411" text-anchor="middle">Table tasks (id, title, description, done, owner_id)</text>
+  <text class="node-sub" x="1082" y="427" text-anchor="middle">Table comments (id, content, task_id, author_id)</text>
+
+  <!-- S3: Journaux d'audit (Absent) -->
+  <rect x="944" y="544" width="276" height="58" rx="1" fill="#faf9f5" stroke="#bb7125" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text class="node-title" x="1082" y="568" text-anchor="middle" fill="#bb7125">Journal d'audit (Absent)</text>
+  <text class="node-sub" x="1082" y="586" text-anchor="middle">Aucune trace des connexions, suppressions</text>
+  <text class="node-sub" x="1082" y="598" text-anchor="middle">ou accès admin (risque Répudiation)</text>
+
+  <!-- ==================== FLUX DE DONNÉES (Flèches) ==================== -->
+  <!-- E1 -> P1 (Auth) -->
+  <path class="flow-arrow" d="M 252 228 C 330 228, 360 186, 448 186" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)"/>
+  <rect x="306" y="155" width="134" height="30" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="373" y="167" text-anchor="middle">POST /login, /register</text>
+  <text class="flow-label-risk" x="373" y="180" text-anchor="middle">JWT + hash MD5</text>
+
+  <!-- E1 -> P2 (Tasks) -->
+  <path class="flow-arrow" d="M 252 256 C 330 256, 365 292, 448 292" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)"/>
+  <rect x="306" y="246" width="134" height="30" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="373" y="258" text-anchor="middle">GET/POST/DEL + /search</text>
+  <text class="flow-label-risk" x="373" y="271" text-anchor="middle">userId libre · sans auth</text>
+
+  <!-- E1 -> P3 (Comments) -->
+  <path class="flow-arrow" d="M 252 280 C 318 290, 340 396, 448 396" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)"/>
+  <rect x="306" y="346" width="134" height="30" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="373" y="358" text-anchor="middle">GET/POST /comments</text>
+  <text class="flow-label-risk" x="373" y="371" text-anchor="middle">HTML brut (XSS stocké)</text>
+
+  <!-- E2 -> P4 (Users & Admin) -->
+  <path class="flow-arrow-risk" d="M 252 496 L 448 498" marker-end="url(#arrow-sienna)" marker-start="url(#arrow-sienna)"/>
+  <rect x="302" y="472" width="144" height="17" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="374" y="484" text-anchor="middle">GET /admin/users, /users/{id}</text>
+  <rect x="314" y="504" width="120" height="17" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label-risk" x="374" y="516" text-anchor="middle">En-tête X-Role: ADMIN</text>
+
+  <!-- E2 -> P5 (H2 Console) -->
+  <path class="flow-arrow-risk" d="M 252 526 C 325 526, 350 596, 448 596" marker-end="url(#arrow-sienna)" marker-start="url(#arrow-sienna)"/>
+  <rect x="304" y="562" width="138" height="18" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label-risk" x="373" y="575" text-anchor="middle">HTTP /h2-console (sa / vide)</text>
+
+  <!-- P1 -> S1 (Config/Secrets) -->
+  <path class="flow-arrow" d="M 734 186 L 942 186" marker-end="url(#arrow-slate)"/>
+  <rect x="768" y="164" width="96" height="16" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="816" y="176" text-anchor="middle">Lecture jwt.secret</text>
+
+  <!-- P1 -> S2 (H2) -->
+  <path class="flow-arrow" d="M 728 202 C 815 220, 845 362, 942 362" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)"/>
+  <rect x="774" y="246" width="76" height="17" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="812" y="258" text-anchor="middle">JPA (users)</text>
+
+  <!-- P2 -> S2 (H2 - SQLi!) -->
+  <path class="flow-arrow-risk" d="M 734 292 C 820 292, 845 382, 942 382" marker-end="url(#arrow-sienna)" marker-start="url(#arrow-sienna)"/>
+  <rect x="754" y="314" width="114" height="28" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label-risk" x="811" y="325" text-anchor="middle">SQL brut concaténé</text>
+  <text class="flow-label" x="811" y="338" text-anchor="middle">+ JPA (tasks)</text>
+
+  <!-- P3 -> S2 (H2) -->
+  <path class="flow-arrow" d="M 734 396 L 942 396" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)"/>
+  <rect x="768" y="376" width="92" height="16" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="814" y="388" text-anchor="middle">JPA (comments)</text>
+
+  <!-- P4 -> S2 (H2) -->
+  <path class="flow-arrow" d="M 734 498 C 820 498, 845 416, 942 416" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)"/>
+  <rect x="774" y="458" width="76" height="17" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label" x="812" y="470" text-anchor="middle">JPA (users)</text>
+
+  <!-- P5 -> S2 (H2 Console direct SQL) -->
+  <path class="flow-arrow-risk" d="M 734 596 C 845 596, 865 432, 942 432" marker-end="url(#arrow-sienna)" marker-start="url(#arrow-sienna)"/>
+  <rect x="770" y="542" width="88" height="17" rx="3" fill="#ffffff" fill-opacity="0.94"/>
+  <text class="flow-label-risk" x="814" y="554" text-anchor="middle">SQL direct (sa)</text>
+
+  <!-- ==================== LÉGENDE (Notation Slide 28) ==================== -->
+  <line class="divider" x1="40" y1="704" x2="1240" y2="704"/>
+
+  <!-- Symbole 1: Entité externe -->
+  <rect class="entity-box" x="48" y="722" width="38" height="24" rx="1"/>
+  <text class="legend-title" x="96" y="732">Entité externe</text>
+  <text class="legend-text" x="96" y="746">Utilisateurs, clients HTTP</text>
+
+  <!-- Symbole 2: Processus -->
+  <ellipse class="process-oval" cx="290" cy="734" rx="22" ry="14"/>
+  <text class="legend-title" x="322" y="732">Processus</text>
+  <text class="legend-text" x="322" y="746">Contrôleurs API, console H2</text>
+
+  <!-- Symbole 3: Stockage -->
+  <rect class="store-box" x="520" y="728" width="42" height="12" rx="1"/>
+  <text class="legend-title" x="572" y="732">Stockage</text>
+  <text class="legend-text" x="572" y="746">Base H2, fichiers de config</text>
+
+  <!-- Symbole 4: Flux de données -->
+  <line class="flow-arrow" x1="762" y1="734" x2="804" y2="734" marker-end="url(#arrow-slate)"/>
+  <text class="legend-title" x="814" y="732">Flux de données</text>
+  <text class="legend-text" x="814" y="746">Requêtes, réponses, SQL (ocre = critique)</text>
+
+  <!-- Symbole 5: Frontière de confiance -->
+  <line class="trust-line" x1="1062" y1="718" x2="1062" y2="754"/>
+  <text class="legend-title" x="1076" y="732">Frontière de confiance</text>
+  <text class="legend-text" x="1076" y="746">Passage zone non contrôlée / contrôlée</text>
+</svg>

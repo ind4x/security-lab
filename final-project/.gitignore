@@ -1,0 +1,24 @@
+# Build Maven
+target/
+**/target/
+
+# Secrets et variables d'environnement locales
+.env
+.env.*
+!.env.example
+
+# IDE et editeurs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Journaux et fichiers temporaires systeme
+*.log
+.DS_Store
+Thumbs.db
+
+# Configuration locale Burp Suite
+burbsuite-conf/

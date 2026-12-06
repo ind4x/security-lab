@@ -11,7 +11,7 @@ Le projet s'inscrit dans le cadre du module **Securite des SI et Cybersecurite**
 Il s'agit d'un projet integrateur reposant sur une API web reellement fonctionnelle, distribuee deliberement avec un ensemble de defauts de securite representatifs des failles applicatives majeures (OWASP Top 10, CWE).
 
 ### 1.2 Objectif Fonctionnel
-L'application cible, nommee **API Taches** ([api-taches-etudiants](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants)), est un service backend RESTful de gestion collaborative de taches etudiantes. Elle offre les fonctionnalites suivantes :
+L'application cible, nommee **API Taches** ([api-taches-etudiants](../api-taches-etudiants)), est un service backend RESTful de gestion collaborative de taches etudiantes. Elle offre les fonctionnalites suivantes :
 - **Gestion des comptes et authentification** : Inscription d'etudiants, connexion avec generation de jetons JWT.
 - **Gestion du cycle de vie des taches** : Creation, consultation, recherche par mot-cle, suppression de taches liees a un proprietaire.
 - **Systeme de commentaires** : Echanges et retours textuels attaches a une tache donnee.
@@ -181,7 +181,7 @@ sequenceDiagram
     Web-->>Attaquant: 200 OK [Taches confidentielles de Bob]
 
     Note over Attaquant,DB: Flux 3 : Injection SQL (GET /api/tasks/search?title=...)
-    Attaquant->>Web: GET /api/tasks/search?title=' UNION SELECT id, username, password, email, role FROM users--
+    Attaquant->>Web: GET /api/tasks/search?title=' UNION SELECT false, id, id, password, username FROM users--
     Web->>Repo: entityManager.createNativeQuery("SELECT * FROM tasks WHERE title LIKE '%" + title + "%'")
     Repo->>DB: Requete concatenee executee sans assainissement
     DB-->>Repo: Resultats de la table users convertis
@@ -194,25 +194,25 @@ sequenceDiagram
 ## 5. Inventaire des Composants du Code Source
 
 ### 5.1 Package Presentation (`com.mundiapolis.taches.web`)
-- [`AuthController`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AuthController.java) : Gere l'inscription (`/register`) et la connexion (`/login`). Renvoie l'entite `User` entiere avec le mot de passe hache.
-- [`TaskController`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/TaskController.java) : Expose le CRUD des taches. Heberge une faille critique d'injection SQL (`/search`) et des failles BOLA/IDOR sur les acces et suppressions.
-- [`CommentController`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/CommentController.java) : Gere l'ajout et l'affichage des commentaires. Enregistre du contenu textuel arbitraire non assaini (vecteur XSS stocke).
-- [`UserController`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/UserController.java) : Consultation du profil utilisateur (`/{id}`). Fuite directe des attributs de compte sans authentification.
-- [`AdminController`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AdminController.java) : Route administrative (`/users`). Verifie les droits uniquement par la presence de l'en-tete HTTP `X-Role: ADMIN`.
+- [`AuthController`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AuthController.java) : Gere l'inscription (`/register`) et la connexion (`/login`). Renvoie l'entite `User` entiere avec le mot de passe hache.
+- [`TaskController`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/TaskController.java) : Expose le CRUD des taches. Heberge une faille critique d'injection SQL (`/search`) et des failles BOLA/IDOR sur les acces et suppressions.
+- [`CommentController`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/CommentController.java) : Gere l'ajout et l'affichage des commentaires. Enregistre du contenu textuel arbitraire non assaini (vecteur XSS stocke).
+- [`UserController`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/UserController.java) : Consultation du profil utilisateur (`/{id}`). Fuite directe des attributs de compte sans authentification.
+- [`AdminController`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AdminController.java) : Route administrative (`/users`). Verifie les droits uniquement par la presence de l'en-tete HTTP `X-Role: ADMIN`.
 
 ### 5.2 Package Acces aux Donnees (`com.mundiapolis.taches.repo`)
-- [`UserRepository`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/repo/UserRepository.java) : Interface JPA pour l'entite `User` (recherche par nom d'utilisateur).
-- [`TaskRepository`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/repo/TaskRepository.java) : Interface JPA pour l'entite `Task` (recherche par proprietaire).
-- [`CommentRepository`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/repo/CommentRepository.java) : Interface JPA pour l'entite `Comment` (recherche par tache).
+- [`UserRepository`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/repo/UserRepository.java) : Interface JPA pour l'entite `User` (recherche par nom d'utilisateur).
+- [`TaskRepository`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/repo/TaskRepository.java) : Interface JPA pour l'entite `Task` (recherche par proprietaire).
+- [`CommentRepository`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/repo/CommentRepository.java) : Interface JPA pour l'entite `Comment` (recherche par tache).
 
 ### 5.3 Package Entites (`com.mundiapolis.taches.model`)
-- [`User`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/model/User.java) : Structure relationnelle de l'utilisateur (`id`, `username`, `password`, `email`, `role`).
-- [`Task`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/model/Task.java) : Tache avec relation `ManyToOne` vers `User` (`owner`).
-- [`Comment`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/model/Comment.java) : Commentaire associe a une `Task` et un `User` (`author`).
+- [`User`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/model/User.java) : Structure relationnelle de l'utilisateur (`id`, `username`, `password`, `email`, `role`).
+- [`Task`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/model/Task.java) : Tache avec relation `ManyToOne` vers `User` (`owner`).
+- [`Comment`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/model/Comment.java) : Commentaire associe a une `Task` et un `User` (`author`).
 
 ### 5.4 Package Utilitaires (`com.mundiapolis.taches.util`)
-- [`PasswordUtil`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/PasswordUtil.java) : Implementation obsolete basee sur l'algorithme `MD5` sans salage.
-- [`JwtUtil`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/JwtUtil.java) : Gestionnaire JWT incomplet (cle symetrique triviale, absence de champ `exp` / expiration).
+- [`PasswordUtil`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/PasswordUtil.java) : Implementation obsolete basee sur l'algorithme `MD5` sans salage.
+- [`JwtUtil`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/JwtUtil.java) : Gestionnaire JWT incomplet (cle symetrique triviale, absence de champ `exp` / expiration).
 
 ---
 
@@ -220,14 +220,14 @@ sequenceDiagram
 
 | Categorie OWASP | Composant / Fichier | Ligne / Mecanisme | Description de la Vulnerabilite | Impact Technique |
 |---|---|---|---|---|
-| **A03:2021 - Injection** | [`TaskController.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/TaskController.java#L86-L91) | Ligne 88 : `SELECT * FROM tasks WHERE title LIKE '%" + title + "%'` | Concaténation directe d'une entree utilisateur dans une requete SQL native. | Extraction integrale de la base de donnees (comptes, mots de passe) ou alteration de donnees via UNION SQLi. |
-| **A01:2021 - Broken Access Control (BOLA/IDOR)** | [`TaskController.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/TaskController.java#L43-L50) | Lignes 44, 68, 77 | Absence totale de validation du porteur du token JWT face au `userId` ou `taskId` demande. | N'importe quel utilisateur ou attaquant non authentifie peut lire ou supprimer les taches de tiers. |
-| **A01:2021 - Broken Access Control** | [`AdminController.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AdminController.java#L27-L30) | Ligne 28 : `!"ADMIN".equals(role)` | Verification de privilege deleguee a un en-tete client arbitraire (`X-Role`). | Elevation immediate de privileges administrateur par injection d'en-tete HTTP (`X-Role: ADMIN`). |
-| **A02:2021 - Cryptographic Failures** | [`PasswordUtil.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/PasswordUtil.java#L10-L22) | Ligne 12 : `MessageDigest.getInstance("MD5")` | Algorithme de hachage casse (MD5) utilise sans sel cryptographique. | Cassage instantane des empreintes via tables de hachage inversees (Rainbow Tables). |
-| **A07:2021 - Identification & Auth Failures** | [`JwtUtil.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/JwtUtil.java#L22-L30) | Lignes 23-29 | Absence de date d'expiration (`setExpiration`) sur les jetons JWT. | Les tokens generes sont valides indefiniment ; impossible d'invalider une session compromise. |
-| **A03:2021 - Injection (Stored XSS)** | [`CommentController.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/CommentController.java#L47-L59) | Ligne 56 : `new Comment(body.get("content"), ...)` | Stockage de chaines HTML/JavaScript sans assainissement ni encodage en sortie. | Execution de scripts malveillants dans le contexte de navigation d'autres utilisateurs consultant les commentaires. |
-| **A01:2021 - Sensitive Data Exposure** | [`AuthController.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AuthController.java#L56) / [`UserController.java`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/UserController.java#L31) | Reponses HTTP | Serialisation directe de l'objet `User` complet renvoyant le hash de mot de passe et l'email. | Fuite massive de donnees a caractere personnel et d'empreintes d'authentification. |
-| **A05:2021 - Security Misconfiguration** | [`application.properties`](file:///home/youssef/Projects/academic/security/final-project/api-taches-etudiants/src/main/resources/application.properties#L17-L20) | Lignes 17, 19, 20 | Cle secrete JWT hardcodee, `server.error.include-stacktrace=always`, CORS ouvert a tous les domaines (`*`). | Fuite d'informations systeme internes par stack traces et possibilite de falsification globale de jetons. |
+| **A03:2021 - Injection** | [`TaskController.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/TaskController.java#L86-L91) | Ligne 88 : `SELECT * FROM tasks WHERE title LIKE '%" + title + "%'` | Concaténation directe d'une entree utilisateur dans une requete SQL native. | Extraction integrale de la base de donnees (comptes, mots de passe) ou alteration de donnees via UNION SQLi. |
+| **A01:2021 - Broken Access Control (BOLA/IDOR)** | [`TaskController.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/TaskController.java#L43-L50) | Lignes 44, 68, 77 | Absence totale de validation du porteur du token JWT face au `userId` ou `taskId` demande. | N'importe quel utilisateur ou attaquant non authentifie peut lire ou supprimer les taches de tiers. |
+| **A01:2021 - Broken Access Control** | [`AdminController.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AdminController.java#L27-L30) | Ligne 28 : `!"ADMIN".equals(role)` | Verification de privilege deleguee a un en-tete client arbitraire (`X-Role`). | Elevation immediate de privileges administrateur par injection d'en-tete HTTP (`X-Role: ADMIN`). |
+| **A02:2021 - Cryptographic Failures** | [`PasswordUtil.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/PasswordUtil.java#L10-L22) | Ligne 12 : `MessageDigest.getInstance("MD5")` | Algorithme de hachage casse (MD5) utilise sans sel cryptographique. | Cassage instantane des empreintes via tables de hachage inversees (Rainbow Tables). |
+| **A07:2021 - Identification & Auth Failures** | [`JwtUtil.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/util/JwtUtil.java#L22-L30) | Lignes 23-29 | Absence de date d'expiration (`setExpiration`) sur les jetons JWT. | Les tokens generes sont valides indefiniment ; impossible d'invalider une session compromise. |
+| **A03:2021 - Injection (Stored XSS)** | [`CommentController.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/CommentController.java#L47-L59) | Ligne 56 : `new Comment(body.get("content"), ...)` | Stockage de chaines HTML/JavaScript sans assainissement ni encodage en sortie. | Execution de scripts malveillants dans le contexte de navigation d'autres utilisateurs consultant les commentaires. |
+| **A01:2021 - Sensitive Data Exposure** | [`AuthController.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/AuthController.java#L56) / [`UserController.java`](../api-taches-etudiants/src/main/java/com/mundiapolis/taches/web/UserController.java#L31) | Reponses HTTP | Serialisation directe de l'objet `User` complet renvoyant le hash de mot de passe et l'email. | Fuite massive de donnees a caractere personnel et d'empreintes d'authentification. |
+| **A05:2021 - Security Misconfiguration** | [`application.properties`](../api-taches-etudiants/src/main/resources/application.properties#L17-L20) | Lignes 17, 19, 20 | Cle secrete JWT hardcodee, `server.error.include-stacktrace=always`, CORS ouvert a tous les domaines (`*`). | Fuite d'informations systeme internes par stack traces et possibilite de falsification globale de jetons. |
 
 ---
 
@@ -273,7 +273,7 @@ flowchart LR
   - Calcul du score de risque (Impact $\times$ Probabilite) et plan d'audit priorise.
 
 ### 7.2 Jalon 2 (J2) : Rapport d'Audit et Preuves d'Exploitation
-- **Livrable :** Rapport technique d'audit de securite (`docs/audit.md`).
+- **Livrable :** Rapport technique d'audit de securite ([`docs/rendus/report.md`](./rendus/report.md)).
 - **Contenu exige :**
   - 6 familles testees : Injections SQL, XSS, Authentification/Sessions, Securite des JWT, Controle d'acces (BOLA/IDOR), Exposition de donnees.
   - Au minimum 8 failles documentees avec rigueur : URL d'endpoint, classe et numero de ligne, vecteur d'attaque, capture et requete HTTP brute (Burp Suite Repeater), reponse observee et CVSS.
